@@ -1,0 +1,90 @@
+[tool.uv.workspace]
+members = [
+    "datacast",
+    "datacast-core",
+    "datacast-sdk",
+    "extensions/sender-echo",
+    "extensions/sender-openapi",
+    "extensions/sender-http",
+    "extensions/schema-fs",
+    "extensions/source-elasticsearch",
+    "extensions/source-fs",
+    "extensions/source-mysql",
+    "extensions/source-oss",
+    "datacast-mgmt"
+]
+
+[tool.uv.sources]
+datacast = { workspace = true }
+datacast-core = { workspace = true }
+datacast-sdk = { workspace = true }
+datacast-mgmt = { workspace = true }
+fustor-sender-echo = { workspace = true }
+fustor-sender-openapi = { workspace = true }
+fustor-sender-http = { workspace = true }
+fustor-schema-fs = { workspace = true }
+fustor-source-elasticsearch = { workspace = true }
+fustor-source-fs = { workspace = true }
+fustor-source-mysql = { workspace = true }
+fustor-source-oss = { workspace = true }
+fustor-mgmt = { workspace = true }
+fustord-sdk = { path = "../fustor-1/fustord-sdk", editable = true }
+
+
+[tool.pytest.ini_options]
+pythonpath = [
+    "datacast/src",
+    "datacast-core/src",
+    "extensions/sender-echo/src",
+    "extensions/sender-openapi/src",
+    "extensions/sender-http/src",
+    "extensions/schema-fs/src",
+    "extensions/source-elasticsearch/src",
+    "extensions/source-fs/src",
+    "extensions/source-mysql/src",
+    "extensions/source-oss/src",
+    "datacast-mgmt/src"
+]
+markers = [
+    "timeout: mark test to timeout after X seconds"]
+testpaths = [
+    "datacast/tests",
+    "datacast-core/tests",
+    "extensions/*/tests",
+]
+addopts = "-v --tb=short"
+asyncio_mode = "strict"
+norecursedirs = ["tests/e2e"]
+filterwarnings = [
+    "ignore:pythonjsonlogger.jsonlogger:DeprecationWarning",
+    "ignore:'crypt' is deprecated and slated for removal:DeprecationWarning:passlib.utils"]
+
+[dependency-groups]
+dev = [
+    "freezegun>=1.5.5",
+    "moto[s3]>=5.1.18",
+    "passlib[bcrypt]>=1.7.4",
+    "pytest>=8.4.2",
+    "pytest-asyncio>=1.2.0",
+    "pytest-mock>=3.15.1",
+    "python-jose[cryptography]>=3.5.0",
+    "ruff>=0.9.0",
+    "mypy>=1.14.0",
+    "types-pyyaml",
+    "types-requests",
+    "pytest-cov>=7.0.0",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+ignore_missing_imports = true
+check_untyped_defs = true
