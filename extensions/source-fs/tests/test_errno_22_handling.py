@@ -7,7 +7,7 @@ from unittest.mock import patch, MagicMock
 import pytest
 from pathlib import Path
 from datacast_core.models.config import PasswdCredential, SourceConfig
-from fustor_source_fs import FSDriver
+from datacast_source_fs import FSDriver
 from datacast_core.exceptions import DriverError
 
 

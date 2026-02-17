@@ -16,7 +16,7 @@ import pytest
 
 from datacast_core.models.config import PasswdCredential, SourceConfig
 from datacast_core.event import UpdateEvent
-from fustor_source_fs import FSDriver
+from datacast_source_fs import FSDriver
 
 
 def simulate_ftp_transfer_interruption():

@@ -2,7 +2,7 @@
 """
 U7: 当根目录不可访问时，Snapshot 扫描的行为。
 
-被测代码: extensions/source-fs/src/fustor_source_fs/scanner.py → FSScanner.scan_snapshot()
+被测代码: extensions/source-fs/src/datacast_source_fs/scanner.py → FSScanner.scan_snapshot()
 
 验证重点:
 1. 根目录不存在时，scan_snapshot 不再抛出致命异常，而是优雅跳过（由调用方日志记录）。
@@ -13,7 +13,7 @@ Spec: 05-Stability.md §1.2 — "单个文件失败不影响任务"。
 """
 import pytest
 import os
-from fustor_source_fs.scanner import FSScanner
+from datacast_source_fs.scanner import FSScanner
 
 
 class TestSnapshotRootFailure:

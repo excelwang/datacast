@@ -6,7 +6,7 @@ import tempfile
 import pytest
 from unittest.mock import MagicMock
 
-from fustor_source_fs.components import _WatchManager, safe_path_encode, safe_path_handling
+from datacast_source_fs.components import _WatchManager, safe_path_encode, safe_path_handling
 
 def test_schedule_surrogate_path_is_watched_successfully():
     """

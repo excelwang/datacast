@@ -1,5 +1,5 @@
 [project]
-name = "fustor-source-elasticsearch"
+name = "datacast-source-elasticsearch"
 version = "0.9.1"
 description = "An Elasticsearch source for Fustor datacast"
 requires-python = ">=3.11"
@@ -21,7 +21,7 @@ Homepage = "https://github.com/excelwang/fustor/tree/master/extensions/source-el
 license = "MIT"
 
 [project.entry-points."datacast.drivers.sources"]
-elasticsearch = "fustor_source_elasticsearch:ElasticsearchDriver"
+elasticsearch = "datacast_source_elasticsearch:ElasticsearchDriver"
 
 [tool.setuptools.packages.find]
 where = [ "src"]

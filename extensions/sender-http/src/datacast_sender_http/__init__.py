@@ -171,7 +171,7 @@ class HTTPSender(Sender):
             return {"status": "error", "message": "Session ID not set"}
         
         try:
-            result = await self.client.send_heartbeat(self.session_id, can_realtime=can_realtime, datacast_statudatacastcast_status)
+            result = await self.client.send_heartbeat(self.session_id, can_realtime=can_realtime, datacast_status=datacast_status)
             
             if result and result.get("status") == "ok":
                 self.logger.debug("Heartbeat sent successfully.")

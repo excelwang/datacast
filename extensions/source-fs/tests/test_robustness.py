@@ -4,9 +4,9 @@ import shutil
 import threading
 import time
 from unittest.mock import MagicMock, patch
-from fustor_source_fs.driver import FSDriver
-from fustor_source_fs.components import _WatchManager
-from fustor_source_fs.scanner import FSScanner
+from datacast_source_fs.driver import FSDriver
+from datacast_source_fs.components import _WatchManager
+from datacast_source_fs.scanner import FSScanner
 from datacast_core.models.config import SourceConfig
 from datacast_core.exceptions import DriverError
 

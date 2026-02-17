@@ -8,8 +8,8 @@ import shutil
 
 from watchdog.events import FileSystemEvent
 from datacast_core.event import DeleteEvent, UpdateEvent
-from fustor_source_fs.event_handler import OptimizedWatchEventHandler
-from fustor_source_fs.components import _WatchManager
+from datacast_source_fs.event_handler import OptimizedWatchEventHandler
+from datacast_source_fs.components import _WatchManager
 
 
 # Mock _get_file_metadata to return consistent data for testing
@@ -62,7 +62,7 @@ def test_on_moved_directory_generates_correct_events_and_touches(mocker, tmp_pat
     mock_watch_manager.lru_cache.remove.return_value = None
     mock_watch_manager.schedule.return_value = None # schedule is called by touch
 
-    mocker.patch('fustor_source_fs.event_handler.get_file_metadata', side_effect=_mock_get_file_metadata)
+    mocker.patch('datacast_source_fs.event_handler.get_file_metadata', side_effect=_mock_get_file_metadata)
 
     handler = OptimizedWatchEventHandler(mock_event_queue, mock_watch_manager)
 
@@ -138,7 +138,7 @@ def test_on_moved_file_generates_correct_events_and_touches(mocker, tmp_path: Pa
     mock_event_queue = MagicMock()
     mock_watch_manager = MagicMock(spec=_WatchManager)
     mock_watch_manager.root_path = str(tmp_path)
-    mocker.patch('fustor_source_fs.event_handler.get_file_metadata', side_effect=_mock_get_file_metadata)
+    mocker.patch('datacast_source_fs.event_handler.get_file_metadata', side_effect=_mock_get_file_metadata)
 
     handler = OptimizedWatchEventHandler(mock_event_queue, mock_watch_manager)
 

@@ -1,5 +1,5 @@
 [project]
-name = "fustor-sender-echo"
+name = "datacast-sender-echo"
 version = "0.9.1"
 description = "Echo sender driver for Fustor"
 requires-python = ">= 3.10"
@@ -21,7 +21,7 @@ Homepage = "https://github.com/excelwang/fustor/tree/master/extensions/sender-ec
 license = "MIT"
 
 [project.entry-points."datacast.drivers.senders"]
-echo = "fustor_sender_echo:EchoDriver"
+echo = "datacast_sender_echo:EchoDriver"
 
 [tool.setuptools.packages.find]
 where = [ "src"]

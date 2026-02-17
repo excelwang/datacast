@@ -1,7 +1,7 @@
 import pytest
 from unittest.mock import MagicMock, AsyncMock
 
-from fustor_source_elasticsearch import ElasticsearchDriver
+from datacast_source_elasticsearch import ElasticsearchDriver
 from datacast_core.models.config import SourceConfig, PasswdCredential
 from datacast_core.event import InsertEvent
 
@@ -23,7 +23,7 @@ async def test_test_connection(mocker):
     """Tests the test_connection class method."""
     mock_async_es_client = AsyncMock()
     mock_async_es_client.ping.return_value = True
-    mocker.patch("fustor_source_elasticsearch.ElasticsearchDriver._get_async_es_client", return_value=mock_async_es_client)
+    mocker.patch("datacast_source_elasticsearch.ElasticsearchDriver._get_async_es_client", return_value=mock_async_es_client)
 
     status, msg = await ElasticsearchDriver.test_connection(uri="http://localhost:9200", credential={})
     
@@ -45,7 +45,7 @@ async def test_get_available_fields(mocker):
             }
         }
     }
-    mocker.patch("fustor_source_elasticsearch.ElasticsearchDriver._get_async_es_client", return_value=mock_async_es_client)
+    mocker.patch("datacast_source_elasticsearch.ElasticsearchDriver._get_async_es_client", return_value=mock_async_es_client)
 
     fields = await ElasticsearchDriver.get_available_fields(
         uri="http://localhost:9200", 
@@ -70,7 +70,7 @@ def test_get_snapshot_iterator(es_config, mocker):
         {"hits": {"hits": [{"_source": {"@timestamp": "2023-01-01T12:00:00Z"}, "sort": [1]}]}},
         {"hits": {"hits": []}} # Second call returns no hits to terminate loop
     ]
-    mocker.patch("fustor_source_elasticsearch.ElasticsearchDriver._get_sync_es_client", return_value=mock_sync_es_client)
+    mocker.patch("datacast_source_elasticsearch.ElasticsearchDriver._get_sync_es_client", return_value=mock_sync_es_client)
 
     driver = ElasticsearchDriver("test-es-id", es_config)
     iterator = driver.get_snapshot_iterator()

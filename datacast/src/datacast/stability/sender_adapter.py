@@ -27,7 +27,7 @@ class SenderHandlerAdapter(SenderHandler):
     - datacast_core.pipe.sender.SenderHandler (pipe/handler layer)
     
     Example usage:
-        from fustor_sender_http import HTTPSender
+        from datacast_sender_http import HTTPSender
         
         sender = HTTPSender(
             sender_id="my-sender",

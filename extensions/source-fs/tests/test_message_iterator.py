@@ -8,7 +8,7 @@ import pytest
 
 from datacast_core.models.config import PasswdCredential, SourceConfig
 from datacast_core.event import DeleteEvent, UpdateEvent
-from fustor_source_fs import FSDriver
+from datacast_source_fs import FSDriver
 
 @pytest.fixture(autouse=True)
 def clear_driver_instances():

@@ -1,5 +1,5 @@
 [project]
-name = "fustor-schema-fs"
+name = "datacast-schema-fs"
 version = "0.9.1"
 description = "Fustor File System Schema - Contract between source-fs and view-fs"
 readme = "README.md"

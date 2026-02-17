@@ -7,7 +7,7 @@ from typing import Any, Dict, Optional
 
 from watchdog.events import FileSystemEventHandler, FileSystemEvent
 from datacast_core.event import UpdateEvent, DeleteEvent
-from fustor_schema_fs.models import FSSchemaFields
+from datacast_fs_schema.models import FSSchemaFields
 from .components import _WatchManager
 
 logger = logging.getLogger("datacast.driver.fs")

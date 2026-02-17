@@ -7,15 +7,15 @@ members = [
     "datacast",
     "datacast-core",
     "datacast-mgmt",
+    "datacast-schema-fs",
     "datacast-sdk",
-    "fustor-schema-fs",
-    "fustor-sender-echo",
-    "fustor-sender-http",
-    "fustor-sender-openapi",
-    "fustor-source-elasticsearch",
-    "fustor-source-fs",
-    "fustor-source-mysql",
-    "fustor-source-oss",
+    "datacast-sender-echo",
+    "datacast-sender-http",
+    "datacast-sender-openapi",
+    "datacast-source-elasticsearch",
+    "datacast-source-fs",
+    "datacast-source-mysql",
+    "datacast-source-oss",
 ]
 
 [manifest.dependency-groups]
@@ -538,20 +538,20 @@ dependencies = [
 [package.optional-dependencies]
 all = [
     { name = "datacast-mgmt", extra = ["agent"] },
-    { name = "fustor-schema-fs" },
-    { name = "fustor-sender-echo" },
-    { name = "fustor-sender-http" },
-    { name = "fustor-sender-openapi" },
-    { name = "fustor-source-elasticsearch" },
-    { name = "fustor-source-fs" },
-    { name = "fustor-source-mysql" },
-    { name = "fustor-source-oss" },
+    { name = "datacast-schema-fs" },
+    { name = "datacast-sender-echo" },
+    { name = "datacast-sender-http" },
+    { name = "datacast-sender-openapi" },
+    { name = "datacast-source-elasticsearch" },
+    { name = "datacast-source-fs" },
+    { name = "datacast-source-mysql" },
+    { name = "datacast-source-oss" },
 ]
 default = [
     { name = "datacast-mgmt", extra = ["agent"] },
-    { name = "fustor-schema-fs" },
-    { name = "fustor-sender-http" },
-    { name = "fustor-source-fs" },
+    { name = "datacast-schema-fs" },
+    { name = "datacast-sender-http" },
+    { name = "datacast-source-fs" },
 ]
 dev = [
     { name = "mypy" },
@@ -561,29 +561,29 @@ dev = [
     { name = "ruff" },
 ]
 echo = [
-    { name = "fustor-sender-echo" },
+    { name = "datacast-sender-echo" },
 ]
 elasticsearch = [
-    { name = "fustor-source-elasticsearch" },
+    { name = "datacast-source-elasticsearch" },
 ]
 fs = [
-    { name = "fustor-schema-fs" },
-    { name = "fustor-source-fs" },
+    { name = "datacast-schema-fs" },
+    { name = "datacast-source-fs" },
 ]
 http = [
-    { name = "fustor-sender-http" },
+    { name = "datacast-sender-http" },
 ]
 mgmt = [
     { name = "datacast-mgmt", extra = ["agent"] },
 ]
 mysql = [
-    { name = "fustor-source-mysql" },
+    { name = "datacast-source-mysql" },
 ]
 openapi = [
-    { name = "fustor-sender-openapi" },
+    { name = "datacast-sender-openapi" },
 ]
 oss = [
-    { name = "fustor-source-oss" },
+    { name = "datacast-source-oss" },
 ]
 
 [package.metadata]
@@ -593,26 +593,26 @@ requires-dist = [
     { name = "datacast-mgmt", extras = ["agent"], marker = "extra == 'all'", editable = "datacast-mgmt" },
     { name = "datacast-mgmt", extras = ["agent"], marker = "extra == 'default'", editable = "datacast-mgmt" },
     { name = "datacast-mgmt", extras = ["agent"], marker = "extra == 'mgmt'", editable = "datacast-mgmt" },
+    { name = "datacast-schema-fs", marker = "extra == 'all'", editable = "extensions/schema-fs" },
+    { name = "datacast-schema-fs", marker = "extra == 'default'", editable = "extensions/schema-fs" },
+    { name = "datacast-schema-fs", marker = "extra == 'fs'", editable = "extensions/schema-fs" },
     { name = "datacast-sdk", editable = "datacast-sdk" },
-    { name = "fustor-schema-fs", marker = "extra == 'all'", editable = "extensions/schema-fs" },
-    { name = "fustor-schema-fs", marker = "extra == 'default'", editable = "extensions/schema-fs" },
-    { name = "fustor-schema-fs", marker = "extra == 'fs'", editable = "extensions/schema-fs" },
-    { name = "fustor-sender-echo", marker = "extra == 'all'", editable = "extensions/sender-echo" },
-    { name = "fustor-sender-echo", marker = "extra == 'echo'", editable = "extensions/sender-echo" },
-    { name = "fustor-sender-http", marker = "extra == 'all'", editable = "extensions/sender-http" },
-    { name = "fustor-sender-http", marker = "extra == 'default'", editable = "extensions/sender-http" },
-    { name = "fustor-sender-http", marker = "extra == 'http'", editable = "extensions/sender-http" },
-    { name = "fustor-sender-openapi", marker = "extra == 'all'", editable = "extensions/sender-openapi" },
-    { name = "fustor-sender-openapi", marker = "extra == 'openapi'", editable = "extensions/sender-openapi" },
-    { name = "fustor-source-elasticsearch", marker = "extra == 'all'", editable = "extensions/source-elasticsearch" },
-    { name = "fustor-source-elasticsearch", marker = "extra == 'elasticsearch'", editable = "extensions/source-elasticsearch" },
-    { name = "fustor-source-fs", marker = "extra == 'all'", editable = "extensions/source-fs" },
-    { name = "fustor-source-fs", marker = "extra == 'default'", editable = "extensions/source-fs" },
-    { name = "fustor-source-fs", marker = "extra == 'fs'", editable = "extensions/source-fs" },
-    { name = "fustor-source-mysql", marker = "extra == 'all'", editable = "extensions/source-mysql" },
-    { name = "fustor-source-mysql", marker = "extra == 'mysql'", editable = "extensions/source-mysql" },
-    { name = "fustor-source-oss", marker = "extra == 'all'", editable = "extensions/source-oss" },
-    { name = "fustor-source-oss", marker = "extra == 'oss'", editable = "extensions/source-oss" },
+    { name = "datacast-sender-echo", marker = "extra == 'all'", editable = "extensions/sender-echo" },
+    { name = "datacast-sender-echo", marker = "extra == 'echo'", editable = "extensions/sender-echo" },
+    { name = "datacast-sender-http", marker = "extra == 'all'", editable = "extensions/sender-http" },
+    { name = "datacast-sender-http", marker = "extra == 'default'", editable = "extensions/sender-http" },
+    { name = "datacast-sender-http", marker = "extra == 'http'", editable = "extensions/sender-http" },
+    { name = "datacast-sender-openapi", marker = "extra == 'all'", editable = "extensions/sender-openapi" },
+    { name = "datacast-sender-openapi", marker = "extra == 'openapi'", editable = "extensions/sender-openapi" },
+    { name = "datacast-source-elasticsearch", marker = "extra == 'all'", editable = "extensions/source-elasticsearch" },
+    { name = "datacast-source-elasticsearch", marker = "extra == 'elasticsearch'", editable = "extensions/source-elasticsearch" },
+    { name = "datacast-source-fs", marker = "extra == 'all'", editable = "extensions/source-fs" },
+    { name = "datacast-source-fs", marker = "extra == 'default'", editable = "extensions/source-fs" },
+    { name = "datacast-source-fs", marker = "extra == 'fs'", editable = "extensions/source-fs" },
+    { name = "datacast-source-mysql", marker = "extra == 'all'", editable = "extensions/source-mysql" },
+    { name = "datacast-source-mysql", marker = "extra == 'mysql'", editable = "extensions/source-mysql" },
+    { name = "datacast-source-oss", marker = "extra == 'all'", editable = "extensions/source-oss" },
+    { name = "datacast-source-oss", marker = "extra == 'oss'", editable = "extensions/source-oss" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.0.0" },
     { name = "pydantic", specifier = ">=2.11.7" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0.0" },
@@ -692,6 +692,32 @@ requires-dist = [
 provides-extras = ["agent", "server"]
 
 [[package]]
+name = "datacast-schema-fs"
+version = "0.9.1"
+source = { editable = "extensions/schema-fs" }
+dependencies = [
+    { name = "datacast-core" },
+]
+
+[package.optional-dependencies]
+dev = [
+    { name = "pydantic" },
+    { name = "pytest" },
+]
+models = [
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "datacast-core", editable = "datacast-core" },
+    { name = "pydantic", marker = "extra == 'dev'", specifier = ">=2.0.0" },
+    { name = "pydantic", marker = "extra == 'models'", specifier = ">=2.0.0" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0.0" },
+]
+provides-extras = ["models", "dev"]
+
+[[package]]
 name = "datacast-sdk"
 version = "0.9.1"
 source = { editable = "datacast-sdk" }
@@ -701,6 +727,122 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [{ name = "datacast-core", editable = "datacast-core" }]
+
+[[package]]
+name = "datacast-sender-echo"
+version = "0.9.1"
+source = { editable = "extensions/sender-echo" }
+dependencies = [
+    { name = "datacast-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "datacast-core", editable = "datacast-core" }]
+
+[[package]]
+name = "datacast-sender-http"
+version = "0.9.1"
+source = { editable = "extensions/sender-http" }
+dependencies = [
+    { name = "datacast-core" },
+    { name = "fustord-sdk" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "datacast-core", editable = "datacast-core" },
+    { name = "fustord-sdk", editable = "../fustor-1/fustord-sdk" },
+]
+
+[[package]]
+name = "datacast-sender-openapi"
+version = "0.9.1"
+source = { editable = "extensions/sender-openapi" }
+dependencies = [
+    { name = "datacast-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "datacast-core", editable = "datacast-core" }]
+
+[[package]]
+name = "datacast-source-elasticsearch"
+version = "0.9.1"
+source = { editable = "extensions/source-elasticsearch" }
+dependencies = [
+    { name = "datacast-core" },
+    { name = "elasticsearch" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "datacast-core", editable = "datacast-core" },
+    { name = "elasticsearch", specifier = ">=9.2.0" },
+]
+
+[[package]]
+name = "datacast-source-fs"
+version = "0.9.1"
+source = { editable = "extensions/source-fs" }
+dependencies = [
+    { name = "datacast-core" },
+    { name = "datacast-schema-fs" },
+    { name = "watchdog" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "datacast-core", editable = "datacast-core" },
+    { name = "datacast-schema-fs", editable = "extensions/schema-fs" },
+    { name = "watchdog" },
+]
+
+[[package]]
+name = "datacast-source-mysql"
+version = "0.9.1"
+source = { editable = "extensions/source-mysql" }
+dependencies = [
+    { name = "aiomysql" },
+    { name = "datacast-core" },
+    { name = "mysql-replication" },
+]
+
+[package.optional-dependencies]
+dev = [
+    { name = "mypy" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aiomysql", specifier = ">=0.2.0" },
+    { name = "datacast-core", editable = "datacast-core" },
+    { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.0.0" },
+    { name = "mysql-replication", specifier = ">=1.0.9" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0.0" },
+    { name = "pytest-asyncio", marker = "extra == 'dev'", specifier = ">=0.23.0" },
+    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.1.0" },
+]
+provides-extras = ["dev"]
+
+[[package]]
+name = "datacast-source-oss"
+version = "0.9.1"
+source = { editable = "extensions/source-oss" }
+dependencies = [
+    { name = "boto3" },
+    { name = "datacast-core" },
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "boto3", specifier = ">=1.28.0,<2.0.0" },
+    { name = "datacast-core", editable = "datacast-core" },
+    { name = "pydantic", specifier = ">=2.0.0,<3.0.0" },
+]
 
 [[package]]
 name = "ecdsa"
@@ -770,148 +912,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/95/dd/23e2f4e357f8fd3bdff613c1fe4466d21bfb00a6177f238079b17f7b1c84/freezegun-1.5.5.tar.gz", hash = "sha256:ac7742a6cc6c25a2c35e9292dfd554b897b517d2dec26891a2e8debf205cb94a", size = 35914 }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/5e/2e/b41d8a1a917d6581fc27a35d05561037b048e47df50f27f8ac9c7e27a710/freezegun-1.5.5-py3-none-any.whl", hash = "sha256:cd557f4a75cf074e84bc374249b9dd491eaeacd61376b9eb3c423282211619d2", size = 19266 },
-]
-
-[[package]]
-name = "fustor-schema-fs"
-version = "0.9.1"
-source = { editable = "extensions/schema-fs" }
-dependencies = [
-    { name = "datacast-core" },
-]
-
-[package.optional-dependencies]
-dev = [
-    { name = "pydantic" },
-    { name = "pytest" },
-]
-models = [
-    { name = "pydantic" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "datacast-core", editable = "datacast-core" },
-    { name = "pydantic", marker = "extra == 'dev'", specifier = ">=2.0.0" },
-    { name = "pydantic", marker = "extra == 'models'", specifier = ">=2.0.0" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0.0" },
-]
-provides-extras = ["models", "dev"]
-
-[[package]]
-name = "fustor-sender-echo"
-version = "0.9.1"
-source = { editable = "extensions/sender-echo" }
-dependencies = [
-    { name = "datacast-core" },
-]
-
-[package.metadata]
-requires-dist = [{ name = "datacast-core", editable = "datacast-core" }]
-
-[[package]]
-name = "fustor-sender-http"
-version = "0.9.1"
-source = { editable = "extensions/sender-http" }
-dependencies = [
-    { name = "datacast-core" },
-    { name = "fustord-sdk" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "datacast-core", editable = "datacast-core" },
-    { name = "fustord-sdk", editable = "../fustor-1/fustord-sdk" },
-]
-
-[[package]]
-name = "fustor-sender-openapi"
-version = "0.9.1"
-source = { editable = "extensions/sender-openapi" }
-dependencies = [
-    { name = "datacast-core" },
-]
-
-[package.metadata]
-requires-dist = [{ name = "datacast-core", editable = "datacast-core" }]
-
-[[package]]
-name = "fustor-source-elasticsearch"
-version = "0.9.1"
-source = { editable = "extensions/source-elasticsearch" }
-dependencies = [
-    { name = "datacast-core" },
-    { name = "elasticsearch" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "datacast-core", editable = "datacast-core" },
-    { name = "elasticsearch", specifier = ">=9.2.0" },
-]
-
-[[package]]
-name = "fustor-source-fs"
-version = "0.9.1"
-source = { editable = "extensions/source-fs" }
-dependencies = [
-    { name = "datacast-core" },
-    { name = "fustor-schema-fs" },
-    { name = "watchdog" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "datacast-core", editable = "datacast-core" },
-    { name = "fustor-schema-fs", editable = "extensions/schema-fs" },
-    { name = "watchdog" },
-]
-
-[[package]]
-name = "fustor-source-mysql"
-version = "0.9.1"
-source = { editable = "extensions/source-mysql" }
-dependencies = [
-    { name = "aiomysql" },
-    { name = "datacast-core" },
-    { name = "mysql-replication" },
-]
-
-[package.optional-dependencies]
-dev = [
-    { name = "mypy" },
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "aiomysql", specifier = ">=0.2.0" },
-    { name = "datacast-core", editable = "datacast-core" },
-    { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.0.0" },
-    { name = "mysql-replication", specifier = ">=1.0.9" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0.0" },
-    { name = "pytest-asyncio", marker = "extra == 'dev'", specifier = ">=0.23.0" },
-    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.1.0" },
-]
-provides-extras = ["dev"]
-
-[[package]]
-name = "fustor-source-oss"
-version = "0.9.1"
-source = { editable = "extensions/source-oss" }
-dependencies = [
-    { name = "boto3" },
-    { name = "datacast-core" },
-    { name = "pydantic" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "boto3", specifier = ">=1.28.0,<2.0.0" },
-    { name = "datacast-core", editable = "datacast-core" },
-    { name = "pydantic", specifier = ">=2.0.0,<3.0.0" },
 ]
 
 [[package]]

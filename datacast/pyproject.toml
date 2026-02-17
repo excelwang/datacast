@@ -20,26 +20,26 @@ Homepage = "https://github.com/excelwang/fustor/datacast"
 license = "MIT"
 
 [project.optional-dependencies]
-fs = ["fustor-source-fs", "fustor-schema-fs"]
-mysql = ["fustor-source-mysql"]
-oss = ["fustor-source-oss"]
-elasticsearch = ["fustor-source-elasticsearch"]
-http = ["fustor-sender-http"]
-echo = ["fustor-sender-echo"]
-openapi = ["fustor-sender-openapi"]
+fs = ["datacast-source-fs", "datacast-schema-fs"]
+mysql = ["datacast-source-mysql"]
+oss = ["datacast-source-oss"]
+elasticsearch = ["datacast-source-elasticsearch"]
+http = ["datacast-sender-http"]
+echo = ["datacast-sender-echo"]
+openapi = ["datacast-sender-openapi"]
 mgmt = ["datacast-mgmt[agent]"]
 # Default recommended installation
-default = ["fustor-source-fs", "fustor-sender-http", "fustor-schema-fs", "datacast-mgmt[agent]"]
+default = ["datacast-source-fs", "datacast-sender-http", "datacast-schema-fs", "datacast-mgmt[agent]"]
 # Full install
 all = [
-    "fustor-source-fs",
-    "fustor-source-mysql",
-    "fustor-source-oss",
-    "fustor-source-elasticsearch",
-    "fustor-sender-http",
-    "fustor-sender-echo",
-    "fustor-sender-openapi",
-    "fustor-schema-fs",
+    "datacast-source-fs",
+    "datacast-source-mysql",
+    "datacast-source-oss",
+    "datacast-source-elasticsearch",
+    "datacast-sender-http",
+    "datacast-sender-echo",
+    "datacast-sender-openapi",
+    "datacast-schema-fs",
     "datacast-mgmt[agent]"
 ]
 dev = [ "pytest>=8.0.0", "ruff>=0.1.0", "mypy>=1.0.0", "pytest-asyncio>=0.23.0", "pytest-mock>=3.0.0"]

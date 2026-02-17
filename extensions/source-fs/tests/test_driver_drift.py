@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from datacast_core.models.config import PasswdCredential, SourceConfig
-from fustor_source_fs import FSDriver
+from datacast_source_fs import FSDriver
 
 @pytest.fixture
 def fs_config(tmp_path: Path) -> SourceConfig:
@@ -34,7 +34,7 @@ def test_drift_calculation_filters_future_outliers(fs_config, tmp_path):
     driver = FSDriver('test-drift', fs_config)
     
     # Mock FSScanner to return our controlled data
-    with patch('fustor_source_fs.driver.FSScanner') as MockScanner:
+    with patch('datacast_source_fs.driver.FSScanner') as MockScanner:
         mock_scanner_instance = MockScanner.return_value
         # dir_mtime_map, dir_children_map, total_entries, error_count
         mock_scanner_instance.perform_pre_scan.return_value = (dir_mtime_map, {}, 11, 0)
@@ -59,7 +59,7 @@ def test_drift_calculation_handles_very_small_set(fs_config, tmp_path):
     dir_mtime_map = {str(tmp_path): now}
     
     driver = FSDriver('test-drift-small', fs_config)
-    with patch('fustor_source_fs.driver.FSScanner') as MockScanner:
+    with patch('datacast_source_fs.driver.FSScanner') as MockScanner:
         mock_scanner_instance = MockScanner.return_value
         mock_scanner_instance.perform_pre_scan.return_value = (dir_mtime_map, {}, 1, 0)
         driver._perform_pre_scan_and_schedule()

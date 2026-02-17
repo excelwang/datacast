@@ -1,5 +1,5 @@
 [project]
-name = "fustor-sender-openapi"
+name = "datacast-sender-openapi"
 version = "0.9.1"
 description = "An OpenAPI sender for Fustor datacast"
 requires-python = ">=3.11"
@@ -21,7 +21,7 @@ Homepage = "https://github.com/excelwang/fustor/tree/master/extensions/sender-op
 license = "MIT"
 
 [project.entry-points."datacast.drivers.senders"]
-openapi = "fustor_sender_openapi:OpenApiDriver"
+openapi = "datacast_sender_openapi:OpenApiDriver"
 
 
 

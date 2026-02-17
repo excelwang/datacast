@@ -19,15 +19,14 @@ datacast = { workspace = true }
 datacast-core = { workspace = true }
 datacast-sdk = { workspace = true }
 datacast-mgmt = { workspace = true }
-fustor-sender-echo = { workspace = true }
-fustor-sender-openapi = { workspace = true }
-fustor-sender-http = { workspace = true }
-fustor-schema-fs = { workspace = true }
-fustor-source-elasticsearch = { workspace = true }
-fustor-source-fs = { workspace = true }
-fustor-source-mysql = { workspace = true }
-fustor-source-oss = { workspace = true }
-fustor-mgmt = { workspace = true }
+datacast-sender-echo = { workspace = true }
+datacast-sender-openapi = { workspace = true }
+datacast-sender-http = { workspace = true }
+datacast-schema-fs = { workspace = true }
+datacast-source-elasticsearch = { workspace = true }
+datacast-source-fs = { workspace = true }
+datacast-source-mysql = { workspace = true }
+datacast-source-oss = { workspace = true }
 fustord-sdk = { path = "../fustor-1/fustord-sdk", editable = true }
 
 

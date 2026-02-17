@@ -2,7 +2,7 @@ import pytest
 import json
 import logging
 from io import StringIO
-from fustor_sender_echo import EchoDriver
+from datacast_sender_echo import EchoDriver
 from datacast_core.models.config import SenderConfig, PasswdCredential
 from datacast_core.event import InsertEvent
 

@@ -2,7 +2,7 @@ import os
 import time
 import pytest
 from unittest.mock import MagicMock, patch
-from fustor_source_fs.driver import FSDriver
+from datacast_source_fs.driver import FSDriver
 from datacast_core.models.config import SourceConfig
 from datacast_core.event.types import MessageSource
 from datacast_core.event.base import UpdateEvent

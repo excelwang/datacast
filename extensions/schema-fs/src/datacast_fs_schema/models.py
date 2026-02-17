@@ -1,4 +1,4 @@
-# fustor-schema-fs/src/fustor_schema_fs/models.py
+# fustor-schema-fs/src/datacast_fs_schema/models.py
 """
 Pydantic models for FS schema rows.
 

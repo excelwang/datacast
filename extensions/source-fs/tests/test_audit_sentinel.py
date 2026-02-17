@@ -4,7 +4,7 @@ import time
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
-from fustor_source_fs import FSDriver
+from datacast_source_fs import FSDriver
 from datacast_core.models.config import SourceConfig, PasswdCredential
 from datacast_core.event import UpdateEvent
 

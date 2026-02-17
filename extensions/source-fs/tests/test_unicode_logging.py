@@ -8,7 +8,7 @@ from io import StringIO
 from unittest.mock import patch
 import pytest
 from datacast_core.models.config import PasswdCredential, SourceConfig
-from fustor_source_fs import FSDriver
+from datacast_source_fs import FSDriver
 
 
 def test_safe_path_logging_with_surrogate_characters():
@@ -18,7 +18,7 @@ def test_safe_path_logging_with_surrogate_characters():
     with tempfile.TemporaryDirectory() as tmp_dir:
         # Create a directory with a problematic name containing potential surrogate chars
         # Since we can't directly create such paths on most systems, we'll test the function
-        from fustor_source_fs.components import safe_path_handling
+        from datacast_source_fs.components import safe_path_handling
         
         # Test various problematic character sequences
         test_paths = [

@@ -28,7 +28,7 @@ class SourceHandlerAdapter(SourceHandler):
     - SourceHandler (pipe/handler layer)
     
     Example usage:
-        from fustor_source_fs import FSDriver
+        from datacast_source_fs import FSDriver
         from datacast_core.models.config import SourceConfig
         
         config = SourceConfig(driver="fs", uri="/data", ...)

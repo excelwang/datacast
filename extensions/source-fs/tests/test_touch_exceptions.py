@@ -9,8 +9,8 @@ import shutil
 from unittest.mock import patch, MagicMock
 
 from watchdog.events import FileSystemEvent
-from fustor_source_fs.components import _WatchManager
-from fustor_source_fs.event_handler import OptimizedWatchEventHandler, get_file_metadata
+from datacast_source_fs.components import _WatchManager
+from datacast_source_fs.event_handler import OptimizedWatchEventHandler, get_file_metadata
 from datacast_core.models.config import SourceConfig, PasswdCredential
 from datacast_core.event import UpdateEvent, DeleteEvent
 import queue
@@ -103,7 +103,7 @@ def test_event_handler_on_created_exception_handling():
         os.makedirs(mock_event.src_path, exist_ok=True)
         
         # Patch get_file_metadata to raise an exception
-        with patch('fustor_source_fs.event_handler.get_file_metadata', side_effect=PermissionError("Permission denied")):
+        with patch('datacast_source_fs.event_handler.get_file_metadata', side_effect=PermissionError("Permission denied")):
             # This should not raise an exception due to our error handling
             handler.on_created(mock_event)
             
@@ -164,7 +164,7 @@ def test_event_handler_on_moved_exception_handling():
             f.write("test")
         
         # Patch get_file_metadata to raise an exception
-        with patch('fustor_source_fs.event_handler.get_file_metadata', side_effect=PermissionError("Permission denied")):
+        with patch('datacast_source_fs.event_handler.get_file_metadata', side_effect=PermissionError("Permission denied")):
             # This should not raise an exception due to our error handling
             handler.on_moved(mock_event)
             
@@ -191,7 +191,7 @@ def test_event_handler_on_closed_exception_handling():
             f.write("test")
         
         # Patch get_file_metadata to raise an exception
-        with patch('fustor_source_fs.event_handler.get_file_metadata', side_effect=PermissionError("Permission denied")):
+        with patch('datacast_source_fs.event_handler.get_file_metadata', side_effect=PermissionError("Permission denied")):
             # This should not raise an exception due to our error handling
             handler.on_closed(mock_event)
             

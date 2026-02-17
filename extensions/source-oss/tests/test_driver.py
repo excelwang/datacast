@@ -9,8 +9,8 @@ from datacast_core.models.config import SourceConfig, PasswdCredential
 from datacast_core.exceptions import DriverError
 from datacast_core.event import EventBase, EventType
 
-from fustor_source_oss.driver import OssSourceDriver
-from fustor_source_oss.config import OssDriverParams, QueueType, PollingQueueConfig
+from datacast_source_oss.driver import OssSourceDriver
+from datacast_source_oss.config import OssDriverParams, QueueType, PollingQueueConfig
 
 # Helper function to create a SourceConfig for testing
 def create_mock_source_config(

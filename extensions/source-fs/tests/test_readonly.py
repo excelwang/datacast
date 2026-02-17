@@ -1,7 +1,7 @@
 import os
 import pytest
 import time
-from fustor_source_fs import FSDriver
+from datacast_source_fs import FSDriver
 from datacast_core.models.config import SourceConfig
 
 @pytest.fixture

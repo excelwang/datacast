@@ -8,8 +8,8 @@ import logging
 import queue
 import threading
 from datacast_core.event import MessageSource, EventType
-from fustor_source_fs.event_handler import OptimizedWatchEventHandler
-from fustor_source_fs.components import _WatchManager
+from datacast_source_fs.event_handler import OptimizedWatchEventHandler
+from datacast_source_fs.components import _WatchManager
 # We don't need Observer
 # from watchdog.observers import Observer
 

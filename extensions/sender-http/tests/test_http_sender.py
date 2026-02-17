@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import AsyncMock, MagicMock, patch
-from fustor_sender_http import HTTPSender
+from datacast_sender_http import HTTPSender
 from datacast_core.event import EventBase
 from datacast_core.exceptions import SessionObsoletedError
 import httpx
@@ -40,10 +40,10 @@ async def test_create_session(sender, mock_fustord_client):
         "session_timeout_seconds": 60
     }
     
-    session_id, result = await sender.create_session("task-1", "snapshot", 60)
+    result = await sender.create_session("task-1", "snapshot", 60)
     
     assert result["session_id"] == "sess-1"
-    assert session_id == "sess-1"
+    assert result.get("role") == "leader" # Check other fields if needed
     assert sender.session_id == "sess-1"
     mock_fustord_client.create_session.assert_called_once_with("task-1", source_type="snapshot", session_timeout_seconds=60, client_info={})
 

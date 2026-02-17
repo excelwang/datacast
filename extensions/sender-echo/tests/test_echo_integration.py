@@ -3,7 +3,7 @@ Integration test to verify that the echo sender can trigger snapshot sync.
 """
 import asyncio
 import pytest
-from fustor_sender_echo import EchoDriver
+from datacast_sender_echo import EchoDriver
 from datacast_core.event import UpdateEvent
 
 @pytest.mark.asyncio

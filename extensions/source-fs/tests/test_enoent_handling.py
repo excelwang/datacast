@@ -7,7 +7,7 @@ import tempfile
 import pytest
 from unittest.mock import patch, MagicMock
 
-from fustor_source_fs.components import _WatchManager
+from datacast_source_fs.components import _WatchManager
 
 class TestENOENTHandling:
     """Tests for handling ENOENT (No such file or directory) errors."""

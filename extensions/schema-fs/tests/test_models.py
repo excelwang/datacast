@@ -4,7 +4,7 @@ Tests for fustor-schema-fs Pydantic models.
 """
 import pytest
 from pydantic import ValidationError
-from fustor_schema_fs.models import FSRow, FSDeleteRow
+from datacast_fs_schema.models import FSRow, FSDeleteRow
 
 
 class TestFSRow:
@@ -97,7 +97,7 @@ class TestFSDeleteRow:
             FSDeleteRow()
 
 
-from fustor_schema_fs.models import FSInsertEvent, FSUpdateEvent, FSDeleteEvent
+from datacast_fs_schema.models import FSInsertEvent, FSUpdateEvent, FSDeleteEvent
 from datacast_core.event import EventType
 
 class TestFSEvents:

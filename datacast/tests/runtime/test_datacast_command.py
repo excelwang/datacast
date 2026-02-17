@@ -2,7 +2,7 @@ import pytest
 import asyncio
 from unittest.mock import MagicMock, AsyncMock, patch
 from datacast.stability.pipe import DatacastPipe
-from fustor_source_fs.driver import FSDriver
+from datacast_source_fs.driver import FSDriver
 from datacast_core.pipe.sender import SenderHandler
 
 @pytest.mark.asyncio

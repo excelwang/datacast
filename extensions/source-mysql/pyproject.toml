@@ -1,5 +1,5 @@
 [project]
-name = "fustor-source-mysql"
+name = "datacast-source-mysql"
 version = "0.9.1"
 description = "A MySQL source for Fustor datacast"
 requires-python = ">=3.11"
@@ -24,7 +24,7 @@ license = "MIT"
 dev = [ "pytest>=8.0.0", "ruff>=0.1.0", "mypy>=1.0.0", "pytest-asyncio>=0.23.0"]
 
 [project.entry-points."datacast.drivers.sources"]
-mysql = "fustor_source_mysql:MysqlDriver"
+mysql = "datacast_source_mysql:MysqlDriver"
 
 [tool.setuptools.packages.find]
 where = [ "src"]

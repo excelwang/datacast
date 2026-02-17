@@ -1,9 +1,9 @@
 [project]
-name = "fustor-source-fs"
+name = "datacast-source-fs"
 version = "0.9.1"
 description = "Fustor datacast FS Source Driver"
 license = "MIT"
-dependencies = ["datacast-core", "fustor-schema-fs", "watchdog"]
+dependencies = ["datacast-core", "datacast-schema-fs", "watchdog"]
 
 [build-system]
 requires = [ "setuptools>=61.0" ]
@@ -16,4 +16,4 @@ Homepage = "https://github.com/excelwang/fustor/tree/master/extensions/source-fs
 "Bug Tracker" = "https://github.com/excelwang/fustor/issues"
 
 [project.entry-points."datacast.drivers.sources"]
-fs = "fustor_source_fs:FSDriver"
+fs = "datacast_source_fs:FSDriver"

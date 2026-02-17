@@ -3,7 +3,7 @@
 Tests for fustor-schema-fs package.
 """
 import pytest
-from fustor_schema_fs import (
+from datacast_fs_schema import (
     SCHEMA_NAME,
     SCHEMA_VERSION,
     REQUIRED_FIELDS,

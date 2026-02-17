@@ -7,7 +7,7 @@ import pytest
 import asyncio
 from unittest.mock import AsyncMock, MagicMock, patch
 
-from fustor_sender_echo import EchoDriver
+from datacast_sender_echo import EchoDriver
 from datacast_core.models.config import SenderConfig, PasswdCredential
 from datacast_core.event import UpdateEvent
 

@@ -4,14 +4,14 @@ from pathlib import Path
 from unittest.mock import MagicMock, ANY
 import time
 
-from fustor_source_fs import FSDriver
+from datacast_source_fs import FSDriver
 from datacast_core.models.config import SourceConfig, PasswdCredential
 from datacast_core.event import UpdateEvent
 
 @pytest.fixture(autouse=True)
 def clear_driver_instances():
     """Clears the FSDriver singleton instances before each test."""
-    from fustor_source_fs import FSDriver
+    from datacast_source_fs import FSDriver
     FSDriver._instances.clear()
 
 @pytest.fixture
@@ -30,8 +30,8 @@ def mock_watch_manager(mocker):
     manager.watches = {}
     manager.lru_cache = MagicMock()
     manager.lru_cache.get_oldest.return_value = (None, 0)
-    # Patch where it is imported in fustor_source_fs/driver.py
-    mocker.patch('fustor_source_fs.driver._WatchManager', return_value=manager)
+    # Patch where it is imported in datacast_source_fs/driver.py
+    mocker.patch('datacast_source_fs.driver._WatchManager', return_value=manager)
     return manager
 
 def test_snapshot_finds_files_and_generates_events(fs_config, tmp_path: Path, mock_watch_manager):

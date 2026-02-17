@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import AsyncMock, MagicMock, patch
-from fustor_sender_openapi import OpenApiDriver, _spec_cache
+from datacast_sender_openapi import OpenApiDriver, _spec_cache
 from datacast_core.exceptions import DriverError
 
 SAMPLE_SPEC = {
